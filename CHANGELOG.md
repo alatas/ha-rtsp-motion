@@ -3,6 +3,18 @@
 All notable changes to RTSP Motion. Versions follow the `version` in
 `custom_components/rtsp_motion/manifest.json`.
 
+## 0.1.6 (2026-11-29)
+
+### Fixes
+
+- **Reconfigure restarts the camera once.** Changing the address restarted the camera
+  twice; saving the settings still restarts it once.
+
+### Documentation
+
+- README: RTSP Motion is in the HACS default catalog, so installing is a search away;
+  adding it as a custom repository is no longer needed.
+
 ## 0.1.5 (2026-11-25)
 
 ### New

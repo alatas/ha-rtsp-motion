@@ -11,7 +11,13 @@ try:  # Home Assistant 2026.6+ replaced voluptuous with probatio
 except ImportError:
     import voluptuous as vol
 
-from homeassistant.config_entries import ConfigEntry, ConfigFlow, ConfigFlowResult, OptionsFlow
+from homeassistant.config_entries import (
+    ConfigEntry,
+    ConfigFlow,
+    ConfigFlowResult,
+    OptionsFlow,
+    OptionsFlowWithReload,
+)
 from homeassistant.const import CONF_HOST, CONF_NAME, CONF_PASSWORD, CONF_PORT, CONF_USERNAME
 from homeassistant.core import callback
 from homeassistant.helpers import selector
@@ -160,7 +166,9 @@ class RtspMotionConfigFlow(ConfigFlow, domain=DOMAIN):
         return RtspMotionOptionsFlow()
 
 
-class RtspMotionOptionsFlow(OptionsFlow):
+class RtspMotionOptionsFlow(OptionsFlowWithReload):
+    """Saving reloads the entry once (no update listener, so reconfigure reloads once too)."""
+
     def __init__(self) -> None:
         self._pending: dict[str, Any] | None = None  # submitted settings awaiting the check
 

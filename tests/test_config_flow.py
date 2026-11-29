@@ -226,3 +226,21 @@ async def test_preview_rejects_bad_areas_and_unknown_entries(hass, setup_entry, 
     assert (await client.get(path + "?areas=1,2,3")).status == 400
     assert (await client.get(path + "?areas=1,2,3,4")).status == 200
     assert (await client.get(URL.format(entry_id="nope"))).status == 404
+
+
+async def test_reconfigure_reloads_the_camera_once(hass, setup_entry, fake_detector):
+    """Each reload starts a new detector: a reconfigure must start exactly one."""
+    assert len(fake_detector.instances) == 1
+    await _reconfigure(hass, setup_entry, {**ENTRY_DATA, "host": "192.0.2.20"})
+    await hass.async_block_till_done()
+    assert len(fake_detector.instances) == 2
+
+
+async def test_saving_settings_reloads_the_camera_once(hass, setup_entry, fake_detector):
+    result = await hass.config_entries.options.async_init(setup_entry.entry_id)
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"], {**SETTINGS, CONF_IGNORE_AREAS: "65,0,35,12"})
+    await hass.async_block_till_done()
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert len(fake_detector.instances) == 2
+    assert fake_detector.instances[-1].settings.min_percent == 2
