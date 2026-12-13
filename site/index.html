@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTSP Motion – motion detection for any RTSP camera in Home Assistant</title>
+<meta name="description" content="Free, local motion detection for any RTSP camera in Home Assistant. No AI, no cloud, no add-on: motion sensor, change percentage, last-motion snapshot, ignored areas and automation triggers. Install from HACS or the Marketplace.">
+<link rel="canonical" href="https://rtsp.alatas.org/">
+<meta name="theme-color" content="#1e293b">
+<link rel="icon" type="image/png" href="images/icon.png">
+<link rel="apple-touch-icon" href="images/icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RTSP Motion">
+<meta property="og:title" content="RTSP Motion – motion detection for any RTSP camera in Home Assistant">
+<meta property="og:description" content="Local pixel-change motion detection for RTSP cameras. No AI, no cloud, no add-on. Install from HACS or the Home Assistant Marketplace.">
+<meta property="og:url" content="https://rtsp.alatas.org/">
+<meta property="og:image" content="https://rtsp.alatas.org/images/camera.jpg">
+<meta property="og:image:width" content="640">
+<meta property="og:image:height" content="360">
+<meta property="og:image:alt" content="A camera picture in Home Assistant with a walking man marked in red">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "RTSP Motion",
+  "alternateName": "RTSP Motion for Home Assistant",
+  "description": "Pixel-change motion detection for any RTSP camera, running locally inside Home Assistant.",
+  "url": "https://rtsp.alatas.org/",
+  "image": "https://rtsp.alatas.org/images/camera.jpg",
+  "applicationCategory": "HomeAutomation",
+  "operatingSystem": "Home Assistant",
+  "softwareVersion": "0.1.6",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/alatas/ha-rtsp-motion",
+  "downloadUrl": "https://github.com/alatas/ha-rtsp-motion/releases",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "alatas", "url": "https://alatas.org/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Which cameras work with RTSP Motion?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Any camera that offers an RTSP stream, for example eufy, Reolink, Tapo, Hikvision, Dahua and most IP cameras." } },
+    { "@type": "Question", "name": "Does RTSP Motion use AI or the cloud?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It compares video frames inside Home Assistant. Nothing leaves your network and no add-on or GPU is needed." } },
+    { "@type": "Question", "name": "Will it detect someone standing still?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It detects change: someone moving is detected, someone standing still is not." } },
+    { "@type": "Question", "name": "Does it open a second connection to my camera?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The camera entity shows the frames the integration already reads, so the camera gets only one connection." } },
+    { "@type": "Question", "name": "How do I stop the clock or a tree from triggering motion?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Add ignored areas in the Configure form. It shows the camera picture with a 10% grid so you can read the numbers off it." } }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --bg:#f8fafc;--fg:#0f172a;--muted:#475569;--card:#fff;--line:#e2e8f0;
+  --navy:#1e293b;--red:#ef4444;--green:#16a34a;--accent:#2563eb;
+  --radius:14px;--max:1080px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b1220;--fg:#e2e8f0;--muted:#94a3b8;--card:#111a2e;--line:#1f2a40;--accent:#60a5fa;--green:#22c55e}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;background:var(--bg);color:var(--fg)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--accent)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+header.top .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:inherit;text-decoration:none}
+header.top nav{margin-left:auto;display:flex;gap:18px;font-size:15px}
+header.top nav a{color:var(--muted);text-decoration:none}
+header.top nav a:hover{color:var(--fg)}
+@media (max-width:640px){header.top nav a:not(.gh){display:none}}
+
+.hero{padding:72px 0 40px;text-align:center}
+.hero h1{font-size:clamp(32px,5.5vw,56px);line-height:1.1;margin:18px 0 14px;letter-spacing:-.02em}
+.hero h1 span{color:var(--red)}
+.hero p.lead{font-size:clamp(18px,2.2vw,21px);color:var(--muted);max-width:720px;margin:0 auto 28px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px}
+.badge{font-size:14px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;color:var(--muted)}
+.badge b{color:var(--green)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--fg);background:var(--card)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.shot{margin:48px auto 0;max-width:820px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px -20px rgba(15,23,42,.45)}
+.shot img{width:100%}
+figcaption{font-size:14px;color:var(--muted);text-align:center;padding:10px}
+
+section{padding:64px 0;scroll-margin-top:60px}
+section h2{font-size:clamp(26px,3.5vw,36px);margin:0 0 10px;letter-spacing:-.01em}
+section .sub{color:var(--muted);margin:0 0 32px;max-width:720px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:16px}
+.ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--navy);margin-bottom:12px}
+.ico i{display:block;width:14px;height:14px;border-radius:3px;background:var(--red)}
+.ico i.g{background:var(--green);border-radius:50%}
+
+.alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pics{display:grid;gap:22px;grid-template-columns:1fr 1fr}
+.pics figure{margin:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--bg)}
+.pics figure.wide{grid-column:1/-1}
+.pics img{width:100%}
+@media (max-width:720px){.pics{grid-template-columns:1fr}}
+
+.steps{counter-reset:s;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.steps .card{position:relative;padding-top:54px}
+.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:18px;left:22px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+
+.install .card{display:flex;flex-direction:column;gap:12px}
+.install .card p{flex:1}
+.install img.my{height:32px;width:auto}
+code{font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;background:color-mix(in srgb,var(--line) 60%,transparent);padding:2px 6px;border-radius:6px}
+pre{background:var(--navy);color:#e2e8f0;padding:18px;border-radius:var(--radius);overflow:auto;margin:0}
+pre code{background:none;padding:0;color:inherit}
+.two{display:grid;gap:28px;grid-template-columns:1fr 1fr;align-items:start}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin-bottom:12px}
+details summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin:10px 0 0}
+
+footer{padding:40px 0;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="images/icon.png" alt="" width="32" height="32"> RTSP Motion</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+      <a class="gh" href="https://github.com/alatas/ha-rtsp-motion">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero wrap">
+  <img src="images/icon.png" alt="RTSP Motion logo" width="96" height="96" style="margin:0 auto;border-radius:22px">
+  <h1>Motion detection for <span>any RTSP camera</span> in Home Assistant</h1>
+  <p class="lead">RTSP Motion watches your camera's video stream and tells Home Assistant when part of the picture changes. No AI, no cloud, no extra add-on: it runs locally and is free.</p>
+  <div class="badges">
+    <span class="badge"><b>●</b> In the HACS default catalog</span>
+    <span class="badge">Home Assistant 2026.1+</span>
+    <span class="badge">MIT licence</span>
+  </div>
+  <div class="cta">
+    <a class="btn primary" href="#install">Install</a>
+    <a class="btn" href="https://github.com/alatas/ha-rtsp-motion">View on GitHub</a>
+  </div>
+  <figure class="shot">
+    <img src="images/camera.jpg" width="640" height="360" alt="A man walks down a garden path towards the camera; the camera picture in Home Assistant marks him in red">
+    <figcaption>The camera entity: what changed is marked in red.</figcaption>
+  </figure>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>What you get</h2>
+    <p class="sub">Add a camera with its address, username and password. It becomes a Home Assistant device with everything you need for motion automations.</p>
+    <div class="grid">
+      <div class="card"><div class="ico"><i class="g"></i></div><h3>Motion sensor</h3><p>On while a change is detected, held for a few seconds after the last change.</p></div>
+      <div class="card"><div class="ico"><i></i></div><h3>Change percentage</h3><p>How much of the picture changed, so automations can react only to big movements.</p></div>
+      <div class="card"><div class="ico"><i></i></div><h3>Live camera with markings</h3><p>A camera entity that shows the changed pixels in red, from the same single connection.</p></div>
+      <div class="card"><div class="ico"><i></i></div><h3>Last motion snapshot</h3><p>A picture of the last motion, with what changed in red and the ignored areas shaded.</p></div>
+      <div class="card"><div class="ico"><i class="g"></i></div><h3>Ignored areas</h3><p>Exclude the clock, a busy road or a tree, drawn on a 10% grid over the camera picture.</p></div>
+      <div class="card"><div class="ico"><i class="g"></i></div><h3>Automation triggers</h3><p>Motion detected (with an optional minimum change), motion cleared, video interrupted, video connected.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" aria-labelledby="pics-h">
+  <div class="wrap">
+    <h2 id="pics-h">See it in Home Assistant</h2>
+    <p class="sub">Everything is set up from the Home Assistant interface. No YAML needed.</p>
+    <div class="pics">
+      <figure class="wide">
+        <img src="images/dashboard.jpg" width="768" height="382" loading="lazy" alt="A Home Assistant dashboard: the live camera with the walking man in red; Motion detected, Motion change 13.71%, detection on, 24 fps; and the Last motion picture with the ignored area shaded">
+        <figcaption>A dashboard with the camera, its sensors and the last motion.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/configure.jpg" width="580" height="680" loading="lazy" alt="The Configure form with the camera picture, the ignored area shaded and a 10% grid">
+        <figcaption>Settings, with the ignored areas drawn on the picture.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/check-areas.jpg" width="580" height="600" loading="lazy" alt="The check step: the clock area and the bush on the right shaded, with Save and Change the areas">
+        <figcaption>Check the new areas before saving.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">Simple pixel-change detection, tuned to ignore the things that usually cause false alarms.</p>
+    <div class="steps">
+      <div class="card"><h3>Compare frames</h3><p>Each frame is compared with the frame from half a second earlier, on a small 640-pixel copy to keep the CPU use low.</p></div>
+      <div class="card"><h3>Count the change</h3><p>Pixels that changed more than the sensitivity count, except in ignored areas. Over the limit (0.5% by default) means motion.</p></div>
+      <div class="card"><h3>Confirm it</h3><p>The change must still be there a few frames later, which filters out one-frame video glitches.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="install" class="alt install">
+  <div class="wrap">
+    <h2>Install</h2>
+    <p class="sub">RTSP Motion is in the HACS default catalog, which the Home Assistant Marketplace also uses. Search for <b>RTSP Motion</b>, download it, then restart Home Assistant.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Marketplace</h3>
+        <p>Home Assistant 2026.11 and newer: open <b>Settings → Marketplace</b> and search for RTSP Motion.</p>
+        <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=alatas&amp;repository=ha-rtsp-motion&amp;category=integration"><img class="my" src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="Open in the Home Assistant Marketplace" width="200" height="32" loading="lazy"></a>
+      </div>
+      <div class="card">
+        <h3>HACS</h3>
+        <p>Home Assistant 2026.10 and older: open HACS and search for RTSP Motion.</p>
+        <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=alatas&amp;repository=ha-rtsp-motion&amp;category=integration"><img class="my" src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open in HACS" width="200" height="32" loading="lazy"></a>
+      </div>
+      <div class="card">
+        <h3>Manual</h3>
+        <p>Copy <code>custom_components/rtsp_motion</code> from the <a href="https://github.com/alatas/ha-rtsp-motion/releases">latest release</a> into your <code>config/custom_components/</code> folder and restart.</p>
+      </div>
+    </div>
+
+    <div class="two" style="margin-top:40px">
+      <div>
+        <h3>Then add your camera</h3>
+        <p>Go to <b>Settings → Devices &amp; services → Add integration → RTSP Motion</b> and enter the camera's host, port, stream path, username and password. The stream is tested before it's saved.</p>
+        <p>To make it more or less sensitive, use <b>Configure</b> on the integration.</p>
+      </div>
+      <div>
+        <h3>Example automation</h3>
+        <pre><code>triggers:
+  - trigger: device
+    domain: rtsp_motion
+    device_id: &lt;your camera&gt;
+    type: motion_detected
+    above: 5
+actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.hallway</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Which cameras work?</summary><p>Any camera that offers an RTSP stream, for example eufy, Reolink, Tapo, Hikvision, Dahua and most IP cameras.</p></details>
+    <details><summary>Does it use AI or the cloud?</summary><p>No. It compares video frames inside Home Assistant. Nothing leaves your network and no add-on or GPU is needed.</p></details>
+    <details><summary>Will it detect someone standing still?</summary><p>No. It detects change: someone moving is detected, someone standing still is not.</p></details>
+    <details><summary>Does it open a second connection to my camera?</summary><p>No. The camera entity shows the frames the integration already reads, so the camera gets only one connection.</p></details>
+    <details><summary>How do I stop the clock or a tree from triggering motion?</summary><p>Add ignored areas in the Configure form. It shows the camera picture with a 10% grid so you can read the numbers off it.</p></details>
+    <details><summary>What happens when the camera drops out?</summary><p>If the stream freezes for 4 seconds it reconnects by itself. Only when there is no video for 15 seconds does the Video sensor turn off and the Video interrupted trigger fire.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>RTSP Motion · MIT licence · by <a href="https://alatas.org/">alatas</a></span>
+    <span><a href="https://github.com/alatas/ha-rtsp-motion">GitHub</a> · <a href="https://github.com/alatas/ha-rtsp-motion/blob/main/CHANGELOG.md">Changelog</a> · <a href="https://github.com/alatas/ha-rtsp-motion/issues">Report a problem</a></span>
+    <span style="flex-basis:100%;font-size:13px">Demo footage: <a href="https://www.pexels.com/video/a-man-walking-at-the-backyard-5891635/">A Man Walking at the Backyard</a> by Honye Sanges on Pexels, played through a test camera; not covered by the MIT licence.</span>
+  </div>
+</footer>
+</body>
+</html>
