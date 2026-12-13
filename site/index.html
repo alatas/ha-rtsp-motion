@@ -59,20 +59,29 @@
 }
 </script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@600;700&display=swap">
 <style>
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#ffffff,#0b1120);--soft:light-dark(#f1f5f9,#111a2e);--ink:light-dark(#0f172a,#e2e8f0);
-  --muted:light-dark(#475569,#94a3b8);--line:light-dark(#e2e8f0,#1e293b);
-  --navy:#0f172a;--navy2:#1e293b;--red:#ef4444;--green:#22c55e;--blue:light-dark(#2563eb,#60a5fa);
+  --bg:light-dark(#ffffff,#020617);--soft:light-dark(#f8fafc,#0e1223);--ink:light-dark(#0f172a,#e2e8f0);
+  --muted:light-dark(#475569,#94a3b8);--line:light-dark(#e2e8f0,#334155);
+  --navy:#0f172a;--navy2:#1e293b;--acc:#eab308;--on-acc:#0f172a;--blue:light-dark(#a16207,#facc15);--tint:light-dark(#fef9c3,#2a2410);
   --pad:max(5vw,20px);--max:1160px;
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:64px;touch-action:manipulation}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--acc);color:var(--on-acc);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip:focus{top:10px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 img{max-width:100%;height:auto;display:block}
+picture{display:block}
 a{color:var(--blue)}
-h1,h2,h3{line-height:1.1;margin:0;letter-spacing:-.015em}
+h1,h2,h3,.logo{font-family:Poppins,system-ui,sans-serif}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:700;letter-spacing:-.01em}
+h3{font-weight:600}
+a,summary,.btn{cursor:pointer;transition:color .15s ease,background-color .15s ease,border-color .15s ease,opacity .15s ease}
 h2{font-size:clamp(26px,4.5vw,40px)}
 h3{font-size:18px;line-height:1.3}
 p{margin:0}
@@ -88,7 +97,9 @@ code{font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;background:var
 .top a:hover{color:#fff}
 .logo{display:flex;align-items:center;gap:10px;color:#fff!important;font-weight:700;font-size:17px!important}
 .top nav{margin-left:auto;display:flex;gap:20px;align-items:center}
-.top nav .go{background:var(--red);color:#fff;padding:7px 14px;border-radius:8px;font-weight:600}
+.top nav .go{background:var(--acc);color:var(--on-acc)!important;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:8px;font-weight:600}
+.top nav .go:hover{background:#facc15}
+.top nav a:not(.go){padding:12px 0}
 @media (max-width:720px){.top nav .hide{display:none}}
 
 .hero{background:var(--navy);color:#fff;padding:clamp(36px,6vw,80px) var(--pad) clamp(44px,7vw,96px)}
@@ -96,44 +107,44 @@ code{font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;background:var
 .hero h1{font-size:clamp(32px,5.2vw,54px);line-height:1.05}
 .hero .lead{color:#cbd5e1;margin-top:18px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none}
-.btn.red{background:var(--red);color:#fff}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none}
+.btn.red{background:var(--acc);color:var(--on-acc)}
+.btn.red:hover{background:#facc15}
 .btn.ghost{color:#fff;border:1px solid #ffffff40}
-.btn:hover{filter:brightness(1.1)}
+.btn.ghost:hover{border-color:#fff}
+.btn:active,.top nav .go:active{transform:translateY(1px);opacity:.9}
 .facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:26px 0 0;padding:0;list-style:none;color:#94a3b8;font-size:14px}
-.facts li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:8px;vertical-align:1px}
-.frame{background:var(--navy2);border-radius:16px;padding:10px;box-shadow:0 30px 60px -25px #000}
+.facts li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:1px}
+.frame{background:var(--navy2);border-radius:16px;padding:10px;border:1px solid #334155}
 .frame img{border-radius:9px;width:100%}
 .frame p{color:#94a3b8;font-size:13px;padding:10px 4px 2px}
-@media (max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.btns .btn{flex:1 1 160px}}
+@media (max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.btns .btn{flex:1 1 180px}}
 
 /* features: even 3 / 2 / 1 columns, no boxes */
 .feat{display:grid;gap:34px 40px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px;padding:0;list-style:none}
-.feat li{border-top:2px solid var(--line);padding-top:18px}
-.feat .dot{display:grid;grid-template-columns:repeat(3,6px);gap:3px;margin-bottom:14px}
-.feat .dot i{width:6px;height:6px;border-radius:1.5px;background:#64748b}
-.feat .dot i.on{background:var(--red)}
+.feat li{border-top:1px solid var(--line);padding-top:20px}
+.ic{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:var(--tint);margin-bottom:14px}
+.ic svg{width:22px;height:22px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .feat p{color:var(--muted);margin-top:6px;font-size:15.5px}
 @media (max-width:900px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.feat{grid-template-columns:minmax(0,1fr);gap:22px}.feat li{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:12px;padding-top:16px}.feat .dot{grid-row:span 2;margin:5px 0 0}.feat p{margin-top:4px}}
+@media (max-width:560px){.feat{grid-template-columns:minmax(0,1fr);gap:22px}.feat li{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:14px;align-items:start;padding-top:16px}.feat .ic{grid-row:span 2;margin:0}.feat p{margin-top:4px}}
 
 /* screenshots */
 .soft{background:var(--soft)}
 .split{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
 .split.wide{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
 @media (max-width:860px){.split,.split.wide{grid-template-columns:minmax(0,1fr)}.split .pair{order:2}}
-.shot{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg);box-shadow:0 18px 40px -24px #0f172a80}
+.shot{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
 .shot img{width:100%}
 .pair{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .checks{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
 .checks li{padding-left:28px;position:relative}
-.checks li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:4px;background:var(--red)}
-.checks li.g::before{background:var(--green);border-radius:50%}
+.checks li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:4px;background:var(--blue);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M4 12l5 5L20 6%27 fill=%27none%27 stroke=%27black%27 stroke-width=%273%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M4 12l5 5L20 6%27 fill=%27none%27 stroke=%27black%27 stroke-width=%273%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/contain no-repeat}
 
 /* steps */
 .steps{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px;counter-reset:s}
-.steps li{list-style:none;background:var(--navy);color:#e2e8f0;border-radius:14px;padding:24px}
-.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;margin-bottom:14px}
+.steps li{list-style:none;background:var(--navy);border:1px solid #334155;color:#e2e8f0;border-radius:14px;padding:24px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--on-acc);font-weight:700;margin-bottom:14px}
 .steps h3{color:#fff}
 .steps p{color:#94a3b8;margin-top:6px;font-size:15.5px}
 .steps{padding:0}
@@ -152,21 +163,27 @@ pre code{background:none;padding:0;color:inherit;overflow-wrap:normal}
 /* faq */
 .faq{max-width:820px;margin:28px auto 0}
 details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:600;padding:18px 32px 18px 0;list-style:none;position:relative;font-size:17px}
+summary{cursor:pointer;font-weight:600;padding:18px 32px 18px 0;min-height:44px;list-style:none;position:relative;font-size:17px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:24px;color:var(--muted);font-weight:400}
 details[open] summary::after{content:"–"}
 details p{color:var(--muted);padding:0 0 18px}
 
-footer{background:var(--navy);color:#94a3b8;font-size:14px;padding:36px var(--pad)}
+footer{background:var(--navy);color:#94a3b8;font-size:14px;padding:32px var(--pad);border-top:1px solid #1e293b}
 footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
-footer a{color:#cbd5e1}
+footer a{color:#cbd5e1;display:inline-block;padding:10px 2px}
+footer{line-height:1.5}
 footer small{flex-basis:100%;font-size:13px}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.cta{background:var(--navy);color:#fff;text-align:center}
+.cta .lead{color:#cbd5e1;margin:12px auto 0}
+.cta .btns{justify-content:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
   <div class="in">
@@ -181,7 +198,7 @@ footer small{flex-basis:100%;font-size:13px}
   </div>
 </header>
 
-<main>
+<main id="main">
 <section class="hero">
   <div class="in">
     <div>
@@ -198,7 +215,7 @@ footer small{flex-basis:100%;font-size:13px}
       </ul>
     </div>
     <figure class="frame" style="margin:0">
-      <img src="images/camera.jpg" width="640" height="360" fetchpriority="high" alt="A man walks down a garden path towards the camera; the camera picture in Home Assistant marks him in red">
+      <picture><source srcset="images/camera.webp" type="image/webp"><img src="images/camera.jpg" width="640" height="360" fetchpriority="high" alt="A man walks down a garden path towards the camera; the camera picture in Home Assistant marks him in red"></picture>
       <p>The camera entity: what changed is marked in red.</p>
     </figure>
   </div>
@@ -209,12 +226,12 @@ footer small{flex-basis:100%;font-size:13px}
     <h2>What you get</h2>
     <p class="lead">Add a camera with its address, username and password. It becomes a Home Assistant device with everything you need for motion automations.</p>
     <ul class="feat">
-      <li><span class="dot"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i></span><h3>Motion sensor</h3><p>On while a change is detected, held for a few seconds after the last change.</p></li>
-      <li><span class="dot"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><h3>Change percentage</h3><p>How much of the picture changed, so automations can react only to big movements.</p></li>
-      <li><span class="dot"><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><h3>Live camera with markings</h3><p>The changed pixels in red, from the same single connection to the camera.</p></li>
-      <li><span class="dot"><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i></span><h3>Last motion snapshot</h3><p>A picture of the last motion, with what changed in red and the ignored areas shaded.</p></li>
-      <li><span class="dot"><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></span><h3>Ignored areas</h3><p>Leave out the clock, a busy road or a tree, set on a 10% grid over the camera picture.</p></li>
-      <li><span class="dot"><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i></span><h3>Automation triggers</h3><p>Motion detected (with an optional minimum change), motion cleared, video interrupted, video connected.</p></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><h3>Motion sensor</h3><p>On while a change is detected, held for a few seconds after the last change.</p></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/><path d="M19 5 5 19"/></svg></span><h3>Change percentage</h3><p>How much of the picture changed, so automations can react only to big movements.</p></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></span><h3>Live camera with markings</h3><p>The changed pixels in red, from the same single connection to the camera.</p></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></span><h3>Last motion snapshot</h3><p>A picture of the last motion, with what changed in red and the ignored areas shaded.</p></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 3"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></span><h3>Ignored areas</h3><p>Leave out the clock, a busy road or a tree, set on a 10% grid over the camera picture.</p></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><h3>Automation triggers</h3><p>Motion detected (with an optional minimum change), motion cleared, video interrupted, video connected.</p></li>
     </ul>
   </div>
 </section>
@@ -227,17 +244,17 @@ footer small{flex-basis:100%;font-size:13px}
         <p class="lead">Each camera is a device with a live picture, its sensors and the last motion, ready for any dashboard.</p>
         <ul class="checks">
           <li>Camera with the changed pixels in red</li>
-          <li class="g">Motion, change %, video and frame rate</li>
+          <li>Motion, change %, video and frame rate</li>
           <li>Switch to pause detection</li>
         </ul>
       </div>
-      <figure class="shot"><img src="images/dashboard.jpg" width="768" height="382" loading="lazy" alt="A Home Assistant dashboard: the live camera with the walking man in red; Motion detected, Motion change 13.71%, detection on, 24 fps; and the Last motion picture with the ignored area shaded"></figure>
+      <figure class="shot"><picture><source srcset="images/dashboard.webp" type="image/webp"><img src="images/dashboard.jpg" width="768" height="382" loading="lazy" alt="A Home Assistant dashboard: the live camera with the walking man in red; Motion detected, Motion change 13.71%, detection on, 24 fps; and the Last motion picture with the ignored area shaded"></picture></figure>
     </div>
 
     <div class="split" style="margin-top:clamp(40px,6vw,72px)">
       <div class="pair">
-        <figure class="shot"><img src="images/configure.jpg" width="580" height="680" loading="lazy" alt="The Configure form with the camera picture, the ignored area shaded and a 10% grid"></figure>
-        <figure class="shot"><img src="images/check-areas.jpg" width="580" height="600" loading="lazy" alt="The check step: the clock area and the bush on the right shaded, with Save and Change the areas"></figure>
+        <figure class="shot"><picture><source srcset="images/configure.webp" type="image/webp"><img src="images/configure.jpg" width="580" height="680" loading="lazy" alt="The Configure form with the camera picture, the ignored area shaded and a 10% grid"></picture></figure>
+        <figure class="shot"><picture><source srcset="images/check-areas.webp" type="image/webp"><img src="images/check-areas.jpg" width="580" height="600" loading="lazy" alt="The check step: the clock area and the bush on the right shaded, with Save and Change the areas"></picture></figure>
       </div>
       <div>
         <h2>Set it up without YAML</h2>
@@ -315,6 +332,16 @@ actions:
       <details><summary>Does it open a second connection to my camera?</summary><p>No. The camera entity shows the frames the integration already reads, so the camera gets only one connection.</p></details>
       <details><summary>How do I stop the clock or a tree from triggering motion?</summary><p>Add ignored areas in the Configure form. It shows the camera picture with a 10% grid so you can read the numbers off it.</p></details>
       <details><summary>What happens when the camera drops out?</summary><p>If the stream freezes for 4 seconds it reconnects by itself. Only when there is no video for 15 seconds does the Video sensor turn off and the Video interrupted trigger fire.</p></details>
+    </div>
+  </div>
+</section>
+<section class="band cta" aria-labelledby="cta-h">
+  <div class="in">
+    <h2 id="cta-h">Turn any RTSP camera into a motion sensor</h2>
+    <p class="lead">Free and local. Search for RTSP Motion in HACS or the Home Assistant Marketplace.</p>
+    <div class="btns">
+      <a class="btn red" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=alatas&amp;repository=ha-rtsp-motion&amp;category=integration">Open in HACS</a>
+      <a class="btn ghost" href="https://github.com/alatas/ha-rtsp-motion">View on GitHub</a>
     </div>
   </div>
 </section>
